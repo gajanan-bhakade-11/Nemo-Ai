@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Nemo AI",
+    "slug": "nemo-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "nemoai",
+    "splash": {
+      "backgroundColor": "#FFFCF8"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nemoai.finance"
+    },
+    "android": {
+      "package": "com.nemoai.finance",
+      "adaptiveIcon": {
+        "backgroundColor": "#00C9B7",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-notifications"
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
