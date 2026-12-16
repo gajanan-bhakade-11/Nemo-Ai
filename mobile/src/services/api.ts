@@ -6,6 +6,11 @@ const STORAGE_TOKEN_KEY = 'nemo_auth_token';
 const STORAGE_URL_KEY = 'nemo_api_url_override';
 
 function getDefaultBaseUrl() {
+  const configuredUrl = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, '');
+  if (configuredUrl) {
+    return configuredUrl.endsWith('/api') ? configuredUrl : `${configuredUrl}/api`;
+  }
+
   if (Platform.OS === 'web') return 'http://localhost:4000/api';
 
   const hostUri =
@@ -30,14 +35,15 @@ export async function getApiBaseUrl(): Promise<string> {
   if (cachedBaseUrl) return cachedBaseUrl;
   const saved = await AsyncStorage.getItem(STORAGE_URL_KEY);
   const defaultBaseUrl = getDefaultBaseUrl();
-  cachedBaseUrl =
+  const baseUrl =
     saved === 'http://10.0.2.2:4000/api' && defaultBaseUrl !== saved
       ? defaultBaseUrl
       : saved || defaultBaseUrl;
-  if (cachedBaseUrl === defaultBaseUrl) {
-    await AsyncStorage.setItem(STORAGE_URL_KEY, cachedBaseUrl);
+  cachedBaseUrl = baseUrl;
+  if (baseUrl === defaultBaseUrl) {
+    await AsyncStorage.setItem(STORAGE_URL_KEY, baseUrl);
   }
-  return cachedBaseUrl;
+  return baseUrl;
 }
 
 export async function setApiBaseUrl(url: string): Promise<void> {
